@@ -1,6 +1,6 @@
 # key pair (login)
 resource "aws_key_pair" "my_key" {
-  key_name = "terra-key-ec2"
+  key_name = "${var.env}-terra-key-ec2"
   public_key = file("terra-key-ec2.pub")
 
 } 
@@ -13,7 +13,7 @@ resource "aws_default_vpc" "default" {
 }
 
 resource "aws_security_group" "my_security_group" {
-    name = "automate-sg"
+    name = "${var.env}-automate-sg"
     description = "this will add a tf generated security group."
     vpc_id = aws_default_vpc.default.id 
 
@@ -51,7 +51,7 @@ resource "aws_security_group" "my_security_group" {
     }
 
     tags = {
-      Name = "automate-sg"
+      Name = "${var.env}-automate-sg"
     }
 }
 
@@ -72,7 +72,7 @@ resource "aws_instance" "my_instance" {
   user_data = file("install_nginx.sh")
 
   root_block_device {
-    volume_size = var.env == "production" ? 10 : var.ec2_default_root_storage_size
+    volume_size = var.env == "prd" ? 10 : var.ec2_default_root_storage_size
     volume_type = each.value
   }
 
