@@ -1,0 +1,10 @@
+.terraform.lock.hcl
+.terraform
+key
+terra-key-ec2
+terra-key-ec2.pub
+terraform.tfstate
+terraform.tfstate.1797852236.backup
+terraform.tfstate.1797852335.backup
+terraform.tfstate.backup
+terraform_notes.pdf
